@@ -1,0 +1,112 @@
+:root {
+    --ink: #14110F;
+    --cream: #F3E9D8;
+    --coral: #FF5A36;
+    --grey: #8A7F70;
+    --mustard: #F2C14E;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "Fredoka", Arial, sans-serif;
+    margin: 0;
+}
+
+#wrapper {
+    width: 60%;
+    margin: 60px auto;
+}
+
+.count {
+    color: var(--grey);
+    margin: 0;
+}
+
+h1 {
+    font-size: 50px;
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+/* toy buttons */
+button {
+    font-family: inherit;
+    font-size: 24px;
+    padding: 20px 36px;
+    margin-right: 15px;
+    background-color: var(--mustard);
+    border: 4px solid var(--ink);
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--coral);
+}
+
+button:active {
+    background-color: var(--ink);
+    color: var(--cream);
+}
+
+input {
+    width: 400px;
+}
+
+.next {
+    display: inline-block;
+    margin-top: 50px;
+    padding: 12px 30px;
+    background-color: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 30px;
+}
+
+/* ticker, bottom-right */
+#ticker {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 300px;
+    padding: 15px;
+    background-color: var(--ink);
+    color: var(--mustard);
+    font-family: "Space Mono", monospace;
+    font-size: 13px;
+}
+
+#ticker p {
+    margin: 0 0 6px 0;
+}
+
+#ticker .label {
+    color: var(--grey);
+}
+
+#ticker .latest {
+    color: var(--coral);
+}
+
+/* page 10 */
+.silence {
+    background-color: var(--ink);
+    color: var(--cream);
+}
+
+.silence .next {
+    background-color: var(--cream);
+    color: var(--ink);
+}
+
+.price {
+    font-size: 120px;
+    color: var(--coral);
+    margin: 0;
+}
+
+.stats {
+    font-family: "Space Mono", monospace;
+    color: var(--grey);
+}
