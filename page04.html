@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Toy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!--Main Wrapper-->
+  <div id="wrapper">
+    <p class="count">4 / 10</p>
+    <h1>Pick a speed</h1>
+
+    <!--The toy-->
+    <main>
+      <button id="slow">slow</button>
+      <button id="medium">medium</button>
+      <button id="fast">fast</button>
+    </main>
+
+    <a class="next" href="page05.html">next &gt;</a>
+  </div>
+
+  <!--Ticker (fake for now)-->
+  <aside id="ticker">
+    <p class="label">market, live</p>
+    <p>Brand A bids $0.04 that you'll skip this</p>
+    <p>SOLD: nothing yet</p>
+    <p class="latest">Brand C bids $0.06 that you'll click next</p>
+  </aside>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const slowButton = document.querySelector('#slow');
+      const mediumButton = document.querySelector('#medium');
+      const fastButton = document.querySelector('#fast');
+      const sold = document.querySelector('#sold');
+
+      const loop1 = new Audio ('sounds/loop1.wav');
+      loop1.loop = true;
+      
+
+      slowButton.addEventListener('click', () => {
+        loop1.playbackRate = 0.6;
+        loop1.play();
+        sold.textContent = 'SOLD: you chose slow';
+      });
+      mediumButton.addEventListener('click', () => {
+        loop1.playbackRate = 1.2;
+        loop1.play();
+        sold.textContent = 'SOLD: you chose medium';
+      });
+      fastButton.addEventListener('click', () => {
+        loop1.playbackRate = 2;
+        loop1.play();
+        sold.textContent = 'SOLD: you chose fast';
+      });
+      
+      
+    });
+  </script>
+</body>
+
+</html>

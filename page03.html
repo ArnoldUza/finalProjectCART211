@@ -16,19 +16,38 @@
 
     <!--The toy-->
     <main>
-      <input type="range" min="0" max="100" value="50">
+      <input type="range" min="0" max="100" value="50" id="knob">
     </main>
 
-    <a class="next" href="page10.html">next &gt;</a>
+    <a class="next" href="page04.html">next &gt;</a>
   </div>
 
   <!--Ticker (fake for now)-->
   <aside id="ticker">
     <p class="label">market, live</p>
     <p>Brand A bids $0.04 that you'll skip this</p>
-    <p>SOLD: you chose a new pitch</p>
+    <p>SOLD: nothing yet</p>
     <p class="latest">Brand C bids $0.06 that you'll click next</p>
   </aside>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const knob = document.querySelector('#knob');
+      const sold = document.querySelector('#sold');
+
+      const keys = new Audio ('sounds/keys.wav');
+
+      knob.addEventListener('change', () => {
+        keys.playbackRate = 0.5 + knob.value / 100;
+        keys.preservesPitch = false;
+        keys.play();
+        sold.textContent = "SOLD: you chose a new pitch";
+      });
+      
+      
+    });
+  </script>
 </body>
 
 </html>
