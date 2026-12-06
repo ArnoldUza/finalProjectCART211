@@ -111,3 +111,7 @@ input {
     font-family: "Space Mono", monospace;
     color: var(--grey);
 }
+
+button.on {
+    background-color: var(--coral);
+}
