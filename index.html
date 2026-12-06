@@ -16,10 +16,10 @@
 
     <!--The toy-->
     <main>
-      <button>calm</button>
-      <button>bright</button>
-      <button>dark</button>
-      <button>tense</button>
+      <button id="calm">calm</button>
+      <button id="bright">bright</button>
+      <button id="dark">dark</button>
+      <button id="tense">tense</button>
     </main>
 
     <a class="next" href="page02.html">next &gt;</a>
@@ -29,9 +29,22 @@
   <aside id="ticker">
     <p class="label">market, live</p>
     <p>Brand A bids $0.04 that you'll skip this</p>
-    <p>SOLD: you chose calm</p>
+    <p id="sold">SOLD: nothing yet</p>
     <p class="latest">Brand C bids $0.06 that you'll click next</p>
   </aside>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const calmButton = document.querySelector('#calm');
+      const sold = document.querySelector('#sold');
+
+      calmButton.addEventListener('click', () => {
+        new Audio ('sounds/calm.wav').play();
+        sold.textContent = "SOLD: you chose calm";
+      });
+    });
+  </script>
 </body>
 
 </html>
