@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Toy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!--Main Wrapper-->
+  <div id="wrapper">
+    <p class="count">9 / 10</p>
+    <h1>Stop playing?</h1>
+
+    <!--The toy-->
+    <main>
+      <button id="keep">keep playing</button>
+      <button id="stop">stop</button>
+    </main>
+
+    <a class="next" href="page10.html">next &gt;</a>
+  </div>
+
+  <!--Ticker (fake for now)-->
+  <aside id="ticker">
+    <p class="label">market, live</p>
+    <p>Brand A bids $0.04 that you'll skip this</p>
+    <p id="sold">SOLD: nothing yet</p>
+    <p class="latest">Brand C bids $0.06 that you'll click next</p>
+  </aside>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const keepButton = document.querySelector('#keep');
+      const stopButton = document.querySelector('#stop');
+      const sold = document.querySelector('#sold');
+
+      const loop1 = new Audio('sounds/loop1.wav');
+      loop1.loop = true;
+
+      keepButton.addEventListener('click', () => {
+        loop1.play();
+        sold.textContent = 'SOLD: you chose to keep playing';
+      });
+
+      stopButton.addEventListener('click', () => {
+        loop1.pause();
+        sold.textContent = 'SOLD: you chose to stop';
+      });
+      
+    });
+  </script>
+</body>
+
+</html>
