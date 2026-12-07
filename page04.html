@@ -28,7 +28,7 @@
   <aside id="ticker">
     <p class="label">market, live</p>
     <p>Brand A bids $0.04 that you'll skip this</p>
-    <p>SOLD: nothing yet</p>
+    <p id="sold">SOLD: nothing yet</p>
     <p class="latest">Brand C bids $0.06 that you'll click next</p>
   </aside>
 
@@ -41,22 +41,30 @@
       const sold = document.querySelector('#sold');
 
       const loop1 = new Audio ('sounds/loop1.wav');
+      const loop2 = new Audio ('sounds/loop1.wav');
+      const loop3 = new Audio ('sounds/loop1.wav');
       loop1.loop = true;
       
 
       slowButton.addEventListener('click', () => {
         loop1.playbackRate = 0.6;
         loop1.play();
+        loop2.pause();
+        loop3.pause();
         sold.textContent = 'SOLD: you chose slow';
       });
       mediumButton.addEventListener('click', () => {
-        loop1.playbackRate = 1.2;
-        loop1.play();
+        loop2.playbackRate = 1.2;
+        loop2.play();
+        loop1.pause();
+        loop3.pause();
         sold.textContent = 'SOLD: you chose medium';
       });
       fastButton.addEventListener('click', () => {
-        loop1.playbackRate = 2;
-        loop1.play();
+        loop3.playbackRate = 2;
+        loop3.play();
+        loop1.pause();
+        loop2.pause();
         sold.textContent = 'SOLD: you chose fast';
       });
       

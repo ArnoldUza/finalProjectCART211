@@ -42,20 +42,37 @@
       const tenseButton = document.querySelector('#tense');
       const sold = document.querySelector('#sold');
 
+      const calm = new Audio ('sounds/calm.wav');
+      const bright = new Audio ('sounds/bright.wav');
+      const dark = new Audio ('sounds/dark.wav');
+      const tense = new Audio ('sounds/tense.wav');
+
       calmButton.addEventListener('click', () => {
-        new Audio ('sounds/calm.wav').play();
+        calm.play();
+        bright.pause();
+        dark.pause();
+        tense.pause();
         sold.textContent = "SOLD: you chose calm";
       });
       brightButton.addEventListener('click', () => {
-        new Audio ('sounds/bright.wav').play();
+        bright.play();
+        calm.pause();
+        dark.pause();
+        tense.pause();
         sold.textContent = "SOLD: you chose bright";
       });
       darkButton.addEventListener('click', () => {
-        new Audio ('sounds/dark.wav').play();
+        dark.play();
+        bright.pause();
+        calm.pause();
+        tense.pause();
         sold.textContent = "SOLD: you chose dark";
       });
       tenseButton.addEventListener('click', () => {
-        new Audio ('sounds/tense.wav').play();
+        tense.play();
+        bright.pause();
+        dark.pause();
+        calm.pause();
         sold.textContent = "SOLD: you chose tense";
       });
     });
