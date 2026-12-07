@@ -9,6 +9,9 @@
 </head>
 
 <body>
+
+ <div class="bg" style="background-image: url('images/page01.gif');"></div>
+
   <!--Main Wrapper-->
   <div id="wrapper">
     <p class="count">1 / 10</p>
@@ -41,6 +44,11 @@
       const darkButton = document.querySelector('#dark');
       const tenseButton = document.querySelector('#tense');
       const sold = document.querySelector('#sold');
+
+      sessionStorage.setItem('start', Date.now());
+
+      const layers = document.querySelectorAll('.bg');
+      const calmLayer = document.querySelector('#bg-calm');
 
       const calm = new Audio ('sounds/calm.wav');
       const bright = new Audio ('sounds/bright.wav');

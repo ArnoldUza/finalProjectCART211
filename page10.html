@@ -16,13 +16,29 @@
 
     <main>
       <p>Your price:</p>
-      <p class="price">$4.17</p>
-      <p class="stats">traded 9 times in 142 seconds</p>
+      <p class="price" id="price">$4.17</p>
+      <p class="stats" id="stats">traded 9 times in 142 seconds</p>
     </main>
 
     <a class="next" href="index.html">play again</a>
   </div>
   <!--No sound and no ticker on this page-->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const price = document.querySelector('#price');
+      const stats = document.querySelector('#stats');
+      const start = sessionStorage.getItem('start');
+
+      if (start) {
+        const seconds = Math.round((Date.now() - start) / 1000);
+        price.textContent = '$' + (seconds * 0.03).toFixed(2);
+        stats.textContent = 'traded ' + Math.round(seconds / 16) + ' times in ' + seconds + ' seconds';
+      }
+
+    });
+  </script>
 </body>
 
 </html>

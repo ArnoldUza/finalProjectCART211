@@ -127,3 +127,39 @@ button.off {
     color: var(--grey);
     margin-top: 30px;
 }
+
+
+/* ===== background gif (one per page) ===== */
+
+.bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+/* see-through cream layer on top of the gif, under the text */
+.bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(243, 233, 216, 0.5);
+}
+
+/* ===== fade between pages ===== */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 1.5s;
+}
