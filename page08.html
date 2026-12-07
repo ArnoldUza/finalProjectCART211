@@ -47,6 +47,7 @@
 
     holdButton.addEventListener('mousedown', () => {
         rise.currentTime = 0;
+        rise.loop = true;
         rise.play();
         holdButton.textContent = 'recording...';
     });
