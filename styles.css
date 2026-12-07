@@ -115,3 +115,15 @@ input {
 button.on {
     background-color: var(--coral);
 }
+
+/* a layer that is muted */
+button.off {
+    background-color: var(--grey);
+    color: var(--cream);
+}
+
+/* small help text under a toy */
+.hint {
+    color: var(--grey);
+    margin-top: 30px;
+}

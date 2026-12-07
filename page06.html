@@ -48,41 +48,33 @@
       bass.loop = true;
       keys.loop = true;
 
-      drums.muted = true;
-      bass.muted = true;
-      keys.muted = true;
-      
-
       drumsButton.addEventListener('click', () => {
-      drums.play();
-      bass.play();
-      keys.play();
-      bass.currentTime = drums.currentTime;
-      keys.currentTime = drums.currentTime;
-      drums.muted = false;
-      drumsButton.classList.add('on');
-      sold.textContent = 'SOLD: you added drums';
-    });
+        drums.play();
+        bass.play();
+        keys.play();
+        drums.muted = !drums.muted;
+        drumsButton.classList.toggle('off');
+        sold.textContent = 'SOLD: you muted drums';  
+      });
 
-    bassButton.addEventListener('click', () => {
-      drums.play();
-      bass.play();
-      keys.play();
-      bass.currentTime = drums.currentTime;
-      bass.muted = false;
-      bassButton.classList.add('on');
-      sold.textContent = 'SOLD: you added bass';
-    });
-
-    keysButton.addEventListener('click', () => {
-      drums.play();
-      bass.play();
-      keys.play();
-      keys.currentTime = drums.currentTime;
-      keys.muted = false;
-      keysButton.classList.add('on');
-      sold.textContent = 'SOLD: you added keys';
-    });
+      bassButton.addEventListener('click', () => {
+        drums.play();
+        bass.play();
+        keys.play();
+        bass.muted = !bass.muted;
+        bassButton.classList.toggle('off');
+        sold.textContent = 'SOLD: you muted bass';  
+      });
+    
+      keysButton.addEventListener('click', () => {
+        drums.play();
+        bass.play();
+        keys.play();
+        keys.muted = !keys.muted;
+        keysButton.classList.toggle('off');
+        sold.textContent = 'SOLD: you muted keys';  
+      });
+    
     
       
       
